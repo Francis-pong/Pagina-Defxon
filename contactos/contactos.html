@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | DEFXON Company</title>
+    <meta name="description" content="Ponte en contacto con DEFXON. Soporte, dudas sobre pre-órdenes o información general de SerenoX y CrioFan.">
+    
+    <link rel="icon" href="../imagenes/dexfon.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f1f5f9; /* slate-100 */
+        }
+        
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #60a5fa, #a78bfa);
+        }
+
+        .form-input {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* Notificación Toast */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s linear;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden relative flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <header class="sticky top-0 z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html" class="flex items-center gap-3 group">
+                        <img class="h-10 w-auto transform transition duration-300 group-hover:scale-110" src="imagenes/dexfon.png" alt="Logo DEFXON" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%2360a5fa\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polygon points=\'13 2 3 14 12 14 11 22 21 10 12 10 13 2\'/></svg>'">
+                        <span class="font-bold text-2xl tracking-tight text-white group-hover:text-blue-400 transition-colors">DEFXON</span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html" class="text-slate-300 hover:text-white font-medium transition-colors">Inicio</a>
+                    <a href="../nosotros/nosotros.html" class="text-slate-300 hover:text-white font-medium transition-colors">Nosotros</a>
+                    <a href="../index.html" class="text-slate-300 hover:text-white font-medium transition-colors">Productos</a>
+                    <a href="../index.html" class="text-slate-300 hover:text-white font-medium transition-colors">Noticias</a>
+                    <a href="../tienda/tienda.html" class="text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 transition-colors">
+                        Tienda <span class="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    </a>
+                    <a href="#" class="text-blue-400 font-bold border-b-2 border-blue-400 pb-1">Contacto</a>
+                </nav>
+
+                <!-- Menú Móvil btn -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil (Oculto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 shadow-lg">
+                <a href="../index.html" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Inicio</a>
+                <a href="../nosotros/nosotros.html" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Nosotros</a>
+                <a href="../index.html" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Productos</a>
+                <a href="../index.html" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Noticias</a>
+                <a href="../tienda/tienda.html" class="text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Tienda</a>
+                <a href="#" class="bg-slate-800 text-blue-400 block px-3 py-2 rounded-md text-base font-medium">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full relative">
+        
+        <!-- Elementos de fondo -->
+        <div class="absolute top-0 left-0 w-full h-96 bg-blue-900/10 blur-[120px] -z-10 rounded-full pointer-events-none"></div>
+
+        <!-- ENCABEZADO CONTACTO -->
+        <section class="pt-16 pb-10 text-center px-4 sm:px-6 lg:px-8">
+            <h1 class="text-sm font-bold tracking-widest text-cyan-500 uppercase mb-4">Atención al Cliente</h1>
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">Estamos aquí para ti</h2>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+                ¿Tienes preguntas sobre SerenoX, quieres ser distribuidor o necesitas soporte técnico? Nuestro equipo está listo para ayudarte con tecnología de punta y trato humano.
+            </p>
+        </section>
+
+        <!-- CONTENEDOR PRINCIPAL: Info + Formulario -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- COLUMNA IZQUIERDA: Información Directa -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    
+                    <!-- Tarjeta WhatsApp 1 -->
+                    <a href="https://wa.me/18296780542" target="_blank" class="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl hover:border-green-500/50 hover:bg-slate-800/60 transition group flex items-start gap-4">
+                        <div class="bg-green-500/10 p-3 rounded-xl group-hover:bg-green-500/20 transition">
+                            <svg class="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold mb-1">WhatsApp de Soporte</h3>
+                            <p class="text-slate-400 text-sm font-medium">+1 (829) 678-0542</p>
+                            <p class="text-slate-500 text-xs mt-1">Respuesta típica: menos de 1 hora.</p>
+                        </div>
+                    </a>
+
+                    <!-- Tarjeta WhatsApp 2 -->
+                    <a href="https://wa.me/18494631974" target="_blank" class="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl hover:border-green-500/50 hover:bg-slate-800/60 transition group flex items-start gap-4">
+                        <div class="bg-green-500/10 p-3 rounded-xl group-hover:bg-green-500/20 transition">
+                            <svg class="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold mb-1">WhatsApp de Ventas</h3>
+                            <p class="text-slate-400 text-sm font-medium">+1 (849) 463-1974</p>
+                            <p class="text-slate-500 text-xs mt-1">Dudas sobre pre-órdenes y envíos.</p>
+                        </div>
+                    </a>
+
+                    <!-- Tarjeta Email -->
+                    <a href="mailto:10102863@ipl.edu.do" class="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl hover:border-blue-500/50 hover:bg-slate-800/60 transition group flex items-start gap-4">
+                        <div class="bg-blue-500/10 p-3 rounded-xl group-hover:bg-blue-500/20 transition">
+                            <svg class="w-8 h-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold mb-1">Correo Electrónico</h3>
+                            <p class="text-slate-400 text-sm font-medium">10102863@ipl.edu.do</p>
+                            <p class="text-slate-500 text-xs mt-1">Para consultas formales y alianzas.</p>
+                        </div>
+                    </a>
+
+                    <!-- Tarjeta Ubicación -->
+                    <div class="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl flex items-start gap-4">
+                        <div class="bg-cyan-500/10 p-3 rounded-xl">
+                            <svg class="w-8 h-8 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold mb-1">Nuestra Sede</h3>
+                            <p class="text-slate-400 text-sm font-medium">San Cristóbal, República Dominicana</p>
+                            <p class="text-slate-500 text-xs mt-1">Laboratorio de Desarrollo (Acceso con cita previa).</p>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- COLUMNA DERECHA: Formulario de Contacto -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-800/60 border border-slate-700 p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <!-- Brillo interno formulario -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-3xl -z-10 rounded-full"></div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-6">Envíanos un mensaje</h3>
+                        
+                        <form id="contact-form" class="space-y-5" onsubmit="submitForm(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-400 mb-1.5">Nombre completo <span class="text-blue-500">*</span></label>
+                                    <input type="text" id="name" required class="form-input w-full px-4 py-3 rounded-xl" placeholder="Ej. Carlos Mendoza">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-400 mb-1.5">Correo electrónico <span class="text-blue-500">*</span></label>
+                                    <input type="email" id="email" required class="form-input w-full px-4 py-3 rounded-xl" placeholder="tu@correo.com">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-slate-400 mb-1.5">Motivo del contacto <span class="text-blue-500">*</span></label>
+                                <select id="subject" required class="form-input w-full px-4 py-3 rounded-xl appearance-none">
+                                    <option value="" disabled selected>Selecciona una opción...</option>
+                                    <option value="pre-orden">Información sobre Pre-órdenes (SerenoX / CrioFan)</option>
+                                    <option value="soporte">Soporte Técnico</option>
+                                    <option value="distribucion">Alianzas y Distribución</option>
+                                    <option value="prensa">Prensa y Medios</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-400 mb-1.5">Tu Mensaje <span class="text-blue-500">*</span></label>
+                                <textarea id="message" rows="5" required class="form-input w-full px-4 py-3 rounded-xl resize-none" placeholder="¿En qué te podemos ayudar?"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.4)] transition transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                                <span>Enviar Mensaje</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES RÁPIDAS -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <h3 class="text-center text-2xl font-bold text-white mb-8 border-t border-slate-800 pt-10">Preguntas Rápidas</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+                    <h4 class="text-blue-400 font-bold text-sm mb-2">¿Cuándo se envían las pre-órdenes?</h4>
+                    <p class="text-slate-400 text-sm">Las reservas actuales de SerenoX y CrioFan tienen un envío estimado para el tercer trimestre (Q3) de 2026. Te mantendremos informado por correo.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-xl">
+                    <h4 class="text-blue-400 font-bold text-sm mb-2">¿Hacen envíos internacionales?</h4>
+                    <p class="text-slate-400 text-sm">Actualmente el envío es gratuito y exclusivo para República Dominicana. Estamos trabajando para abrir envíos internacionales pronto.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 pt-16 pb-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="font-bold text-2xl tracking-tight text-white flex items-center gap-2 mb-4">
+                        <img class="h-8 w-auto" src="imagenes/dexfon.png" alt="Logo" onerror="this.style.display='none'">
+                        DEFXON
+                    </span>
+                    <p class="text-slate-400 text-sm mb-4">Refrigeración corporal inteligente para el bienestar humano.</p>
+                    <p class="text-slate-500 text-xs flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        San Cristóbal, República Dominicana
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Navegación</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html" class="text-slate-400 hover:text-blue-400 transition text-sm">Inicio</a></li>
+                        <li><a href="../nosotros/nosotros.html" class="text-slate-400 hover:text-blue-400 transition text-sm">Nosotros</a></li>
+                        <li><a href="../index.html#producto" class="text-slate-400 hover:text-blue-400 transition text-sm">Productos</a></li>
+                        <li><a href="../tienda/tienda.html" class="text-cyan-400 hover:text-cyan-300 transition text-sm font-medium">Tienda</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../politicas de privacidad/index.html" class="text-slate-400 hover:text-white transition text-sm">Política de Privacidad</a></li>
+                        <li><a href="terminos-servicio.html" class="text-slate-400 hover:text-white transition text-sm">Términos de Servicio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Redes Sociales</h4>
+                    <div class="flex space-x-4 mt-2">
+                        <a href="#" class="text-slate-400 hover:text-pink-500 transition"><span class="sr-only">Instagram</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg></a>
+                        <a href="#" class="text-slate-400 hover:text-red-500 transition"><span class="sr-only">YouTube</span><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex text-center justify-center">
+                <p class="text-slate-500 text-sm">&copy; 2026 DEFXON Company. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-green-500/90 backdrop-blur-md text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-3 z-[100]">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span class="text-sm font-medium">¡Mensaje enviado con éxito! Te contactaremos pronto.</span>
+    </div>
+
+    <!-- Script General -->
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+        // Funcionalidad Simulada del Formulario
+        function submitForm(e) {
+            e.preventDefault(); // Evita que la página recargue
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const originalContent = submitBtn.innerHTML;
+            
+            // Estado de "Enviando..."
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white mr-2 inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Procesando...`;
+
+            // Simular petición al servidor (1.5 segundos)
+            setTimeout(() => {
+                // Mostrar notificación (Toast)
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Limpiar formulario
+                document.getElementById('contact-form').reset();
+                
+                // Restaurar botón
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                submitBtn.innerHTML = originalContent;
+                
+                // Ocultar notificación
+                setTimeout(() => toast.classList.remove('show'), 4000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

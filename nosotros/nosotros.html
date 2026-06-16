@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | DEFXON Company</title>
+    <meta name="description" content="Conoce la historia, el equipo y la visión detrás de DEFXON Company. Innovando en refrigeración corporal desde San Cristóbal, RD.">
+    
+    <link rel="icon" href="imagenes/dexfon.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f1f5f9; /* slate-100 */
+        }
+        
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #60a5fa, #a78bfa);
+        }
+
+        /* Utilidad para el fondo de las tarjetas de perfil */
+        .profile-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.3s ease;
+        }
+        .profile-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden relative flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <header class="sticky top-0 z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html#inicio" class="flex items-center gap-3 group">
+                        <img class="h-10 w-auto transform transition duration-300 group-hover:scale-110" src="imagenes/dexfon.png" alt="Logo DEFXON" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%2360a5fa\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polygon points=\'13 2 3 14 12 14 11 22 21 10 12 10 13 2\'/></svg>'">
+                        <span class="font-bold text-2xl tracking-tight text-white group-hover:text-blue-400 transition-colors">DEFXON</span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html#inicio" class="text-slate-300 hover:text-white font-medium transition-colors">Inicio</a>
+                    <a href="../nosotros/nosotros.html" class="text-blue-400 font-bold border-b-2 border-blue-400 pb-1">Nosotros</a>
+                    <a href="../index.html#producto" class="text-slate-300 hover:text-white font-medium transition-colors">Productos</a>
+                    <a href="../index.html#noticias" class="text-slate-300 hover:text-white font-medium transition-colors">Noticias</a>
+                    <a href="../tienda/tienda.html" class="text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 transition-colors">
+                        Tienda <span class="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    </a>
+                    <a href="#contacto" class="text-slate-300 hover:text-white font-medium transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Menú Móvil btn -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil (Oculto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 shadow-lg">
+                <a href="../index.html#inicio" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Inicio</a>
+                <a href="../nosotros/nosotros.html" class="bg-slate-800 text-blue-400 block px-3 py-2 rounded-md text-base font-medium">Nosotros</a>
+                <a href="../index.html#producto" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Productos</a>
+                <a href="../index.html#noticias" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Noticias</a>
+                <a href="../tienda/tienda.html" class="text-cyan-400 block px-3 py-2 rounded-md text-base font-medium">Tienda</a>
+                <a href="#contacto" class="text-slate-300 block px-3 py-2 rounded-md text-base font-medium">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full">
+        
+        <!-- HEADER / HERO DE LA PÁGINA -->
+        <section class="relative py-24 overflow-hidden border-b border-slate-800">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMikiLz48L3N2Zz4=')] opacity-30"></div>
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-600/10 blur-[100px] -z-10"></div>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h1 class="text-sm font-bold tracking-widest text-blue-500 uppercase mb-4">Nuestra Identidad</h1>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6">No es solo tecnología, <br><span class="text-gradient">es calidad de vida.</span></h2>
+                <p class="text-xl text-slate-400 font-light leading-relaxed">
+                    Nacimos en San Cristóbal con una meta clara: resolver uno de los problemas más antiguos de la humanidad mediante la ingeniería moderna. Queremos que el control de tu entorno empiece por ti.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MISIÓN, VISIÓN Y VALORES -->
+        <section class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Misión -->
+                    <div class="bg-slate-800/40 rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/30 transition duration-300">
+                        <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="h-7 w-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Nuestra Misión</h3>
+                        <p class="text-slate-400 leading-relaxed">
+                            Crear tecnología wearable que se integre perfectamente en la vida diaria, mejorando el rendimiento, la concentración y la calidad de vida a través del control térmico inteligente y portátil.
+                        </p>
+                    </div>
+                    
+                    <!-- Visión -->
+                    <div class="bg-slate-800/40 rounded-3xl p-8 border border-slate-700/50 hover:border-purple-500/30 transition duration-300">
+                        <div class="w-14 h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="h-7 w-7 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Nuestra Visión</h3>
+                        <p class="text-slate-400 leading-relaxed">
+                            Ser los líderes globales en bienestar térmico personal, redefiniendo los límites de la comodidad humana a través de la innovación de hardware sostenible y un profundo enfoque centrado en el usuario.
+                        </p>
+                    </div>
+
+                    <!-- Valores -->
+                    <div class="bg-slate-800/40 rounded-3xl p-8 border border-slate-700/50 hover:border-cyan-500/30 transition duration-300">
+                        <div class="w-14 h-14 bg-cyan-500/20 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="h-7 w-7 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Nuestros Valores</h3>
+                        <ul class="text-slate-400 leading-relaxed space-y-2">
+                            <li><strong class="text-slate-200">Innovación:</strong> Desafiamos el status quo.</li>
+                            <li><strong class="text-slate-200">Sostenibilidad:</strong> Diseñamos para durar.</li>
+                            <li><strong class="text-slate-200">Calidad:</strong> Ingeniería sin compromisos.</li>
+                            <li><strong class="text-slate-200">Integridad:</strong> Transparencia total.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor decorativo -->
+        <div class="max-w-7xl mx-auto px-8"><div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div></div>
+
+        <!-- SECCIÓN: EL EQUIPO FUNDADOR -->
+        <section class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold tracking-wide text-blue-500 uppercase">Las mentes maestras</h2>
+                    <h3 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Lo Que Nos Impulsa</h3>
+                    <p class="mt-4 max-w-2xl mx-auto text-slate-400">
+                        Detrás de cada línea de código, cada circuito y cada diseño en DEFXON, hay un equipo apasionado por llevar la tecnología al siguiente nivel.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Perfil 1: Darlyn -->
+                    <div class="profile-card rounded-3xl p-8 flex flex-col items-center text-center">
+                        <div class="relative w-32 h-32 mb-6">
+                            <div class="absolute inset-0 bg-blue-500 rounded-full blur animate-pulse opacity-50"></div>
+                            <img src="../imagenes/foto Darlyn.jpg" alt="Darlyn Alcantara" class="relative w-full h-full object-cover rounded-full border-2 border-slate-700 z-10" 
+                                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'128\' height=\'128\' viewBox=\'0 0 24 24\' fill=\'%231e293b\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M12 14c-6.1 0-8 4-8 4v2h16v-2s-1.9-4-8-4z\'/></svg>'">
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Darlyn Alcantara</h4>
+                        <p class="text-blue-400 text-sm font-semibold tracking-wider uppercase mb-6">CEO & Co-Fundador</p>
+                        <div class="flex-grow flex flex-col justify-between">
+                            <p class="text-slate-400 text-sm italic mb-6 leading-relaxed">
+                                "No estamos creando un gadget. Estamos creando una nueva forma de interactuar con nuestro entorno, donde el confort no es un lujo, sino un estándar."
+                            </p>
+                            <div class="w-10 h-1 bg-blue-500/50 mx-auto rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil 2: Francis -->
+                    <div class="profile-card rounded-3xl p-8 flex flex-col items-center text-center">
+                        <div class="relative w-32 h-32 mb-6">
+                            <div class="absolute inset-0 bg-purple-500 rounded-full blur animate-pulse opacity-50"></div>
+                            <img src="../imagenes/foto francis.png" alt="Francis Alcantara" class="relative w-full h-full object-cover rounded-full border-2 border-slate-700 z-10" 
+                                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'128\' height=\'128\' viewBox=\'0 0 24 24\' fill=\'%231e293b\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M12 14c-6.1 0-8 4-8 4v2h16v-2s-1.9-4-8-4z\'/></svg>'">
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Francis Alcantara</h4>
+                        <p class="text-purple-400 text-sm font-semibold tracking-wider uppercase mb-6">CTO & Co-Fundador</p>
+                        <div class="flex-grow flex flex-col justify-between">
+                            <p class="text-slate-400 text-sm italic mb-6 leading-relaxed">
+                                "El verdadero reto de la ingeniería no es hacer algo complejo, sino hacer que la complejidad sea invisible y simplemente funcional. Eso es SerenoX."
+                            </p>
+                            <div class="w-10 h-1 bg-purple-500/50 mx-auto rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil 3: Edual -->
+                    <div class="profile-card rounded-3xl p-8 flex flex-col items-center text-center">
+                        <div class="relative w-32 h-32 mb-6">
+                            <div class="absolute inset-0 bg-cyan-500 rounded-full blur animate-pulse opacity-50"></div>
+                            <img src="../imagenes/Foto Samuel.jpeg" alt="Edual Jimenez" class="relative w-full h-full object-cover rounded-full border-2 border-slate-700 z-10" 
+                                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'128\' height=\'128\' viewBox=\'0 0 24 24\' fill=\'%231e293b\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M12 14c-6.1 0-8 4-8 4v2h16v-2s-1.9-4-8-4z\'/></svg>'">
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Edual Jimenez</h4>
+                        <p class="text-cyan-400 text-sm font-semibold tracking-wider uppercase mb-6">Jefe de Producto & Co-Fundador</p>
+                        <div class="flex-grow flex flex-col justify-between">
+                            <p class="text-slate-400 text-sm italic mb-6 leading-relaxed">
+                                "Vemos un futuro donde la tecnología de bienestar no solo mide datos, sino que actúa sobre ellos de forma activa. Estamos dando el primer paso con el control térmico."
+                            </p>
+                            <div class="w-10 h-1 bg-cyan-500/50 mx-auto rounded-full"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION FINAL -->
+        <section class="py-16 relative mb-10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-gradient-to-r from-blue-900/50 to-slate-800 border border-blue-500/30 rounded-3xl p-8 md:p-12 text-center shadow-2xl">
+                    <h2 class="text-3xl font-extrabold text-white mb-4">Únete a nuestra revolución</h2>
+                    <p class="text-lg text-blue-200 mb-8 max-w-2xl mx-auto">Ya conoces a las personas detrás del código. Ahora es momento de que conozcas lo que hemos construido para ti.</p>
+                    <a href="../tienda/tienda.html" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-blue-600 hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.4)] transition transform hover:scale-105">
+                        Ver Productos en Tienda
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer con ID "contacto" para enlazar -->
+    <footer id="contacto" class="bg-slate-950 pt-16 pb-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="font-bold text-2xl tracking-tight text-white flex items-center gap-2 mb-4">
+                        <img class="h-8 w-auto" src="../imagenes/imagenes/dexfon.png" alt="Logo" onerror="this.style.display='none'">
+                        DEFXON
+                    </span>
+                    <p class="text-slate-400 text-sm mb-4">Refrigeración corporal inteligente para el bienestar humano.</p>
+                    <p class="text-slate-500 text-xs flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        San Cristóbal, República Dominicana
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Navegación</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html#inicio" class="text-slate-400 hover:text-blue-400 transition text-sm">Inicio</a></li>
+                        <li><a href="../index.html#producto" class="text-slate-400 hover:text-blue-400 transition text-sm">Productos</a></li>
+                        <li><a href="../tienda/tienda/tienda.html" class="text-cyan-400 hover:text-cyan-300 transition text-sm font-medium">Tienda</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../politicas de privacidad/index.html" class="text-slate-400 hover:text-white transition text-sm">Política de Privacidad</a></li>
+                        <li><a href="../Terminos y condiciones/index.html" class="text-slate-400 hover:text-white transition text-sm">Términos de Servicio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contacto</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <div class="flex flex-col">
+                                <a href="https://wa.me/18296780542" target="_blank" class="text-sm text-slate-400 hover:text-white">+1 (829) 678-0542</a>
+                                <a href="https://wa.me/18494631974" target="_blank" class="text-sm text-slate-400 hover:text-white transition">+1 (849) 463-1974</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <a href="mailto:10102863@ipl.edu.do" class="text-sm text-slate-400 hover:text-white transition">10102863@ipl.edu.do</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex text-center justify-center">
+                <p class="text-slate-500 text-sm">&copy; 2026 DEFXON Company. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    </script>
+</body>
+</html>

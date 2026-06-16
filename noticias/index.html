@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título específico para la pestaña del navegador -->
+    <title>¡Estamos en Desarrollo! El Viaje de SerenoX - DEFXON</title>
+    
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carga de Fuentes de Google (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos base consistentes con la página principal */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .body-grid-pattern {
+             background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+             background-size: 40px 40px;
+        }
+        /* Estilos específicos para el contenido del artículo (Tailwind Typography) */
+        .article-content h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700;
+            color: white;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #3B82F6; /* brand-blue-500 */
+            padding-bottom: 0.5rem;
+        }
+        .article-content p {
+            font-size: 1.125rem; /* text-lg */
+            line-height: 1.75;
+            color: #d1d5db; /* brand-gray-300 */
+            margin-bottom: 1.5rem;
+        }
+        .article-content strong {
+            color: #93c5fd; /* brand-blue-300 */
+        }
+        .article-content ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+        }
+    </style>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': {
+                            '300': '#93c5fd', '500': '#3b82f6', '600': '#2563eb',
+                        },
+                        'brand-gray': {
+                            '100': '#f3f4f6', '300': '#d1d5db', '600': '#4b5563', '700': '#374151', '800': '#1f2937', '900': '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-gray-900 text-brand-gray-100 antialiased body-grid-pattern">
+
+    <!-- Encabezado Simple de la Noticia -->
+    <header class="bg-brand-gray-900/90 backdrop-blur-md border-b border-brand-gray-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo que regresa a la página principal -->
+            <a href="https://defxon.com" class="text-3xl font-extrabold text-white">
+                DEFXON
+            </a>
+            <!-- Enlace para volver al blog (o a la página principal) -->
+            <a href="https://defxon.com/#blog" class="text-brand-gray-300 hover:text-brand-blue-300 font-medium transition-colors">
+                &larr; Volver al Blog
+            </a>
+        </nav>
+    </header>
+
+    <!-- Contenido del Artículo -->
+    <main class="py-16 lg:py-24">
+        <article class="container mx-auto px-6 max-w-4xl">
+            
+            <!-- Título y Metadatos -->
+            <header class="mb-12">
+                <span class="text-brand-blue-300 font-semibold uppercase tracking-wider">Desarrollo de Producto</span>
+                <h1 class="text-4xl lg:text-6xl font-extrabold text-white mt-4 mb-6">
+                    ¡Estamos en Desarrollo! El Viaje de DEFXON SerenoX Comienza
+                </h1>
+                <div class="flex items-center text-brand-gray-300">
+                    <span class="font-medium">Por el Equipo DEFXON</span>
+                    <span class="mx-3">&bull;</span>
+                    <span>30 de octubre de 2025</span>
+                </div>
+            </header>
+
+            <!-- Imagen Principal (Imagen 1) - CAMBIADA A EQUIPO -->
+            <figure class="mb-12">
+                <!-- Reemplaza 'src' con la URL de tu primera imagen (Idealmente 1200x600) -->
+                <img src="imagenes\pul.jpeg" 
+                     alt="El equipo de DEFXON trabajando en el prototipo" 
+                     class="w-full h-auto rounded-xl shadow-2xl object-cover">
+                <figcaption class="text-center text-brand-gray-400 text-sm mt-3">
+                    
+                </figcaption>
+            </figure>
+
+            <!-- Cuerpo del Artículo -->
+            <div class="article-content">
+                <p>
+                    ¡Es oficial! Lo que comenzó como una visión de los fundadores <strong class="text-white">Francis Alcantara, Darlyn Alcantara y Edual Jimenez</strong>, ahora es un proyecto tangible y en pleno desarrollo. En DEFXON Company, estamos emocionados de anunciar que hemos entrado en la fase de prototipado activo de nuestro primer producto: SerenoX.
+                </p>
+
+                <p>
+                    No estamos creando un simple gadget; estamos diseñando una solución real a un problema real. El calor extremo no es solo una incomodidad, es un obstáculo para el rendimiento, la concentración y el bienestar general. Nuestra misión es devolverte el control de tu temperatura corporal.
+                </p>
+
+                <h2>El Desafío: Innovación Activa y Portátil</h2>
+
+                <p>
+                    El reto es enorme. Crear un dispositivo que sea a la vez potente para enfriar activamente el cuerpo y lo suficientemente portátil para ser un wearable cómodo, requiere una ingeniería meticulosa. No se trata solo de ventiladores; estamos hablando de refrigeración activa.
+                </p>
+
+                <p>
+                    El corazón de SerenoX es un núcleo térmico avanzado que transfiere el frescor de manera eficiente al cuerpo. Nuestro diseño se centra en mover el calor lejos del usuario de la forma más rápida y silenciosa posible.
+                </p>
+
+                <!-- TEXTO ACTUALIZADO: Sin "microcontrolador" ni "banco de baterías" -->
+                <h2>Control Inteligente y Sostenibilidad</h2>
+
+                <p>
+                    La potencia sin control no sirve de nada. Es por eso que el "cerebro" de SerenoX es un sistema de control inteligente. Este nos permite gestionar el ciclo de enfriamiento y la eficiencia energética de forma óptima.
+                </p>
+
+                <p>
+                    Hablando de energía, uno de nuestros valores fundamentales es la sostenibilidad. Estamos orgullosos de que nuestro prototipo se alimenta de una fuente de energía eficiente y duradera, gestionada por un sistema de seguridad avanzado para garantizar la máxima fiabilidad y tiempo de uso.
+                </p>
+
+                <!-- Galería de Imágenes (Imagen 2, 3 y 4) - NUEVA SECCIÓN -->
+                <h2 class="clear-both">Nuestro Equipo en Acción</h2>
+                <p>
+                    Aunque mantenemos el diseño del producto en secreto mientras finalizamos la patente, queremos compartir un vistazo de la dedicación de nuestro equipo. Estamos probando la disipación de calor, la ergonomía y la eficiencia sin descanso.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+                    <!-- Reemplaza 'src' de la Imagen 2 -->
+                    <figure>
+                        <img src="imagenes\lin.jpeg" 
+                             alt="Francis, Darlyn y Edual en sesión de diseño" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                        <figcaption class="text-center text-brand-gray-400 text-sm mt-3">
+                            
+                        </figcaption>
+                    </figure>
+                    <!-- Reemplaza 'src' de la Imagen 3 -->
+                    <figure>
+                        <img src="imagenes\lab.jpeg" 
+                             alt="Equipo trabajando en la electrónica" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                        <figcaption class="text-center text-brand-gray-400 text-sm mt-3">
+                            
+                        </figcaption>
+                    </figure>
+                    <!-- Reemplaza 'src' de la Imagen 4 -->
+                    <figure>
+                        <img src="imagenes\pro.jpeg" 
+                             alt="Manos trabajando en el ensamblaje del prototipo" 
+                             class="w-full h-auto rounded-xl shadow-lg">
+                        <figcaption class="text-center text-brand-gray-400 text-sm mt-3">
+                            
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <h2>¿Qué Sigue?</h2>
+                <p>
+                    Este es solo el comienzo. Nuestro próximo hito es finalizar el diseño de la carcasa y comenzar las primeras pruebas de campo. Estamos en camino para nuestro lanzamiento objetivo del 2 de febrero de 2026.
+                </p>
+                <p>
+                    ¡Estamos increíblemente emocionados por lo que viene! Sigue nuestro viaje aquí en el blog y no olvides <a href="../formulario/index.html" class="text-brand-blue-300 font-bold hover:underline">unirte a la lista de espera</a> para ser el primero en saber sobre las oportunidades de ser un beta tester.
+                </p>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer Idéntico al de la Página Principal -->
+    <footer class="bg-black text-brand-gray-300">
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid lg:grid-cols-4 gap-12">
+                
+                <!-- Columna 1: Logo y Copyright -->
+                <div>
+                    <a href="https://defxon.com/#inicio" class="text-3xl font-extrabold text-white">
+                        DEFXON
+                    </a>
+                    <p class="mt-4 text-brand-gray-400">Refrigeración corporal inteligente para el bienestar humano.</p>
+                    <p class="mt-6 text-sm text-brand-gray-500">&copy; 2025 DEFXON Company. Todos los derechos reservados.</p>
+                </div>
+                
+                <!-- Columna 2: Navegación -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white uppercase tracking-wider">Navegación</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="https://defxon.com" class="hover:text-brand-blue-300 transition-colors">Blog</a></li>
+                        <li><a href="https://defxon.com/#productos" class="hover:text-brand-blue-300 transition-colors">Productos</a></li>
+                        <li><a href="../nosotros/nosotros.html" class="hover:text-brand-blue-300 transition-colors">Nosotros</a></li>
+                        <li><a href="../contactos/contactos.html" class="hover:text-brand-blue-300 transition-colors">Contacto</a></li>
+                        <li><a href="#" class="hover:text-brand-blue-300 transition-colors">Prensa</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 3: Legal -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white uppercase tracking-wider">Legal</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="https://defxon.com/politicas%20de%20privacidad/index.html" class="hover:text-brand-blue-300 transition-colors">Política de Privacidad</a></li>
+                        <li><a href="https://defxon.com/terminos%20y%20condiciones/" class="hover:text-brand-blue-300 transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-brand-blue-300 transition-colors">Política de Garantía</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 4: Redes Sociales -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white uppercase tracking-wider">Conecta</h4>
+                    <p class="mt-4 text-brand-gray-400">Síguenos en nuestro viaje.</p>
+                    <div class="flex space-x-5 mt-4">
+                        <a href="https://www.facebook.com/profile.php?id=61582685886117&sfnsn=wa" class="text-brand-gray-400 hover:text-white transform hover:scale-110 transition-all" aria-label="Facebook">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="https://www.instagram.com/defxcompany?utm_source=qr&igsh=aXZzdGJ2eTVhcDFr" class="text-brand-gray-400 hover:text-white transform hover:scale-110 transition-all" aria-label="Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2.83a9.48 9.48 0 00-4.63 1.13 9.49 9.49 0 00-3.56 3.56 9.48 9.48 0 00-1.13 4.63c0 1.77.47 3.53 1.13 4.63a9.49 9.49 0 003.56 3.56 9.48 9.48 0 004.63 1.13c1.77 0 3.53-.47 4.63-1.13a9.49 9.49 0 003.56-3.56 9.48 9.48 0 001.13-4.63c0-1.77-.47-3.53-1.13-4.63a9.49 9.49 0 00-3.56-3.56A9.48 9.48 0 0012.315 2.83zm0 1.94c1.55 0 3.06.45 4.28 1.28a7.53 7.53 0 012.83 2.83c.83 1.22 1.28 2.73 1.28 4.28 0 1.55-.45 3.06-1.28 4.28a7.53 7.53 0 01-2.83 2.83c-1.22.83-2.73 1.28-4.28 1.28-1.55 0-3.06-.45-4.28-1.28a7.53 7.53 0 01-2.83-2.83c-.83-1.22-1.28-2.73-1.28-4.28 0-1.55.45-3.06 1.28-4.28a7.53 7.53 0 012.83-2.83c1.22-.83 2.73-1.28 4.28-1.28zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zm0 1.5a2.25 2.25 0 110 4.5 2.25 2.25 0 010-4.5zM16.5 7.5a.75.75 0 100 1.5.75.75 0 000-1.5z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" class="text-brand-gray-400 hover:text-white transform hover:scale-110 transition-all" aria-label="LinkedIn">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="https://youtube.com/@defxcompany?si=GJaoh-gTy2xerG7K" class="text-brand-gray-400 hover:text-white transform hover:scale-110 transition-all" aria-label="YouTube">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.515 3.42 0 4.939 0 8.75v6.5C0 19.061.515 20.58 4.385 20.816c3.6.245 11.626.246 15.23 0C23.485 20.58 24 19.061 24 15.25v-6.5c0-3.811-.515-5.33-4.385-5.566zM9.54 15.563V8.437L15.69 12l-6.15 3.563z" clip-rule="evenodd" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
